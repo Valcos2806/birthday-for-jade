@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jade 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(180deg,#fff0f6 0%, #ffe0ee 25%, #e6e0ff 55%, #fff8e1 100%);
+    min-height:100vh; overflow-x:hidden; color:#333;
+  }
+  canvas#bg{position:fixed; inset:0; z-index:0; pointer-events:none}
+  .wrap{max-width:540px; margin:0 auto; padding:20px 16px 50px; position:relative; z-index:2}
+  .pill{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:8px 0 16px}
+  .pill span{background:#fff; padding:7px 14px; border-radius:100px; font-size:11px; font-weight:700; letter-spacing:1px; box-shadow:0 5px 15px rgba(0,0,0,.06)}
+  .hero{
+    background:rgba(255,255,255,.78); backdrop-filter:blur(16px);
+    border-radius:34px; padding:28px 20px 22px; text-align:center;
+    box-shadow:0 25px 60px rgba(255,80,160,.25); border:2px solid #fff; overflow:hidden; position:relative;
+  }
+  .hero::before{
+    content:''; position:absolute; top:-60px; left:-60px; right:-60px; height:140px;
+    background:linear-gradient(90deg,#ff5ea8,#ffd166,#a78bfa,#ff5ea8); background-size:300% 100%;
+    animation:shine 4s linear infinite; opacity:.18; filter:blur(10px);
+  }
+  @keyframes shine{to{background-position:300% 0}}
+  .small{letter-spacing:4px; font-size:11px; color:#ff4d9a; font-weight:700}
+
+  /* FIXED: JADE - gumagana na sa iPhone + Android */
+  .jade-name{
+    font-family:'Playfair Display',serif; font-size:78px; line-height:.95; margin:10px 0 2px;
+    background:linear-gradient(90deg,#ff1493,#ff6ec4,#ffd166,#a78bfa,#ff1493);
+    background-size:300% 100%;
+    -webkit-background-clip:text; background-clip:text;
+    color:transparent; -webkit-text-fill-color:transparent;
+    animation: sparkleName 3s linear infinite, floatName 3s ease-in-out infinite;
+    filter:drop-shadow(0 0 18px rgba(255,80,160,.6));
+    letter-spacing:4px;
+  }
+  @keyframes sparkleName{to{background-position:300% 0}}
+  @keyframes floatName{0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-6px) scale(1.03)}}
+  .happy{font-family:'Playfair Display',serif; font-size:34px; line-height:1; margin-bottom:8px}
+  .happy i{color:#ff4d9a}
+  .sub{font-size:14px; color:#777; line-height:1.6}
+
+  /* GLOWING TREE */
+  .tree-wrap{margin:20px auto 6px; position:relative; width:260px; height:260px; display:flex; align-items:flex-end; justify-content:center}
+  .trunk{width:18px; height:70px; background:linear-gradient(#8b5a2b,#5d3a1a); border-radius:10px; position:relative; z-index:1; box-shadow:0 5px 15px rgba(0,0,0,.2)}
+  .leaves{position:absolute; bottom:55px; left:50%; transform:translateX(-50%); width:220px; height:190px}
+  .leaf{position:absolute; border-radius:50%; animation: glowPulse 2s ease-in-out infinite alternate, sway 4s ease-in-out infinite alternate; box-shadow:0 0 20px rgba(255,150,200,.8)}
+  @keyframes glowPulse{from{box-shadow:0 0 10px rgba(255,150,200,.5); filter:brightness(1)} to{box-shadow:0 0 35px rgba(255,200,80,.9), 0 0 50px rgba(255,80,160,.7); filter:brightness(1.25)}}
+  @keyframes sway{from{transform:translateX(-2px) rotate(-2deg)} to{transform:translateX(2px) rotate(2deg)}}
+  .l1{width:150px;height:150px; background:radial-gradient(circle,#ff9ec6,#ff5ea8); left:35px; top:20px; animation-delay:.1s}
+  .l2{width:120px;height:120px; background:radial-gradient(circle,#c4b5fd,#a78bfa); left:10px; top:60px; animation-delay:.4s}
+  .l3{width:120px;height:120px; background:radial-gradient(circle,#ffe08a,#ffb347); right:10px; top:60px; animation-delay:.7s}
+  .l4{width:90px;height:90px; background:radial-gradient(circle,#fff,#ffd6e7); left:65px; top:5px; animation-delay:0s}
+  .flower{position:absolute; font-size:22px; animation: bloom 2.5s ease-in-out infinite alternate; filter:drop-shadow(0 0 8px gold)}
+  @keyframes bloom{from{transform:scale(.8) rotate(-10deg)} to{transform:scale(1.2) rotate(10deg)}}
+  .f1{left:50px; top:45px} .f2{right:50px; top:55px; animation-delay:.5s} .f3{left:105px; top:80px; animation-delay:1s} .f4{left:75px; top:30px; animation-delay:1.4s} .f5{right:75px; top:30px; animation-delay:.8s}
+  .tree-label{font-size:12px; letter-spacing:2px; font-weight:700; color:#a78bfa; margin-top:2px}
+  .tree-sub{font-size:12px; color:#999}
+  .count{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0 6px}
+  .count div{background:#fff; border-radius:18px; padding:12px 0; box-shadow:0 8px 20px rgba(0,0,0,.06); border:1px solid #fff0f5}
+  .count b{font-size:23px; color:#ff4d9a; display:block}
+  .count span{font-size:10px; letter-spacing:1.5px; color:#999}
+  .btn{width:100%; padding:15px; border:none; border-radius:100px; font-weight:700; font-size:15px; cursor:pointer; margin-top:11px; transition:.2s}
+  .btn:active{transform:scale(.97)}
+  .btn-pink{background:linear-gradient(90deg,#ff2e9a,#a78bfa); color:#fff; box-shadow:0 12px 28px rgba(255,46,154,.35)}
+  .btn-white{background:#fff; color:#ff4d9a; border:2px solid #ffd3e5}
+  .btn-gold{background:linear-gradient(90deg,#ffb347,#ff5ea8); color:#fff; box-shadow:0 12px 28px rgba(255,179,71,.35)}
+  .card{background:#fff; border-radius:28px; padding:22px 20px; margin-top:18px; box-shadow:0 15px 40px rgba(0,0,0,.07); text-align:center}
+  .envelope{font-size:72px; cursor:pointer; display:inline-block; animation: envFloat 2s ease-in-out infinite}
+  @keyframes envFloat{0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-8px) rotate(3deg)}}
+  .letter{display:none; text-align:left; background:#fff5f8; border-radius:18px; padding:18px; font-size:14.5px; line-height:1.75; color:#555; margin-top:12px}
+  .letter.show{display:block; animation:pop .5s ease}
+  @keyframes pop{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+  .title{font-family:'Playfair Display',serif; font-size:26px; text-align:center; margin:26px 0 12px}
+  .reasons{display:grid; gap:12px}
+  .reason{background:#fff; border-radius:22px; padding:16px; display:flex; gap:14px; align-items:center; box-shadow:0 8px 20px rgba(0,0,0,.05)}
+  .reason span{font-size:28px; background:#fff0f5; width:54px; height:54px; border-radius:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0}
+  .reason b{font-size:14.5px; display:block}
+  .reason p{font-size:12.5px; color:#888; line-height:1.5}
+  .footer{text-align:center; font-size:11px; color:#aaa; margin-top:22px; line-height:1.7}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="wrap">
+  <div class="pill"><span>✨ DEC 10 ✨</span><span>🎀 FOR JADE</span><span>💖 FROM JEREMIE</span></div>
+  <div class="hero">
+    <div class="small">HAPPY BIRTHDAY TO YOU</div>
+    <div class="jade-name">JADE</div>
+    <div class="happy">Happy <i>Birthday!</i> 🎂</div>
+    <p class="sub">Jade, may ginawa akong website para sa'yo.<br>Para 'to sa special day mo — sana mapasaya ka nito.</p>
+    <div class="tree-wrap">
+      <div class="leaves">
+        <div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div><div class="leaf l4"></div>
+        <div class="flower f1">🌸</div><div class="flower f2">🌷</div><div class="flower f3">🌺</div><div class="flower f4">✨</div><div class="flower f5">💖</div>
+      </div>
+      <div class="trunk"></div>
+    </div>
+    <div class="tree-label">✨ YOUR SHINING TREE ✨</div>
+    <div class="tree-sub">Tulad ng puno, sana lumago lahat ng pangarap mo.</div>
+    <div class="count">
+      <div><b id="d">00</b><span>DAYS</span></div>
+      <div><b id="h">00</b><span>HOURS</span></div>
+      <div><b id="m">00</b><span>MINS</span></div>
+      <div><b id="s">00</b><span>SECS</span></div>
+    </div>
+    <button class="btn btn-pink" onclick="playMusic()">🎵 Play Birthday Song</button>
+    <button class="btn btn-gold" onclick="fireworks()">🎆 Pindutin mo — Fireworks for Jade!</button>
+    <button class="btn btn-white" onclick="burst()">🎉 Confetti Rain</button>
+  </div>
+  <div class="card">
+    <div style="font-size:12px;letter-spacing:2px;font-weight:700;color:#ff4d9a">YOU HAVE A LETTER, JADE</div>
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <div style="font-size:13px;color:#888">Pindutin mo yung envelope, Jade</div>
+    <div id="letter" class="letter">
+      Hi Jade! 👋<br><br>
+      Happy Birthday! 🎉 Wishing you good health, more blessings, success, at maraming happy moments this year.<br><br>
+      Kahit hindi tayo super close, gusto ko lang sabihin na naging mabait ka sa'kin at na-appreciate ko 'yon. Thank you for being kind, Jade.<br><br>
+      Sana mag-enjoy ka sa birthday mo. Deserve mo ng magandang araw, magandang taon, at lahat ng good things. Stay kind, stay pretty, stay you! 🌸<br><br>
+      <b style="color:#ff4d9a">— Jeremie</b>
+    </div>
+  </div>
+  <div class="title">3 Little Things About Jade 🌸</div>
+  <div class="reasons">
+    <div class="reason"><span>🌷</span><div><b>Jade is genuinely kind</b><p>Kahit hindi kayo super close, mararamdaman mong mabait siya.</p></div></div>
+    <div class="reason"><span>✨</span><div><b>Jade brings good vibes</b><p>Mas gumagaan yung araw kapag nandyan siya.</p></div></div>
+    <div class="reason"><span>💖</span><div><b>Jade deserves the best</b><p>Sana this year, lahat ng pinag-pray niya, dumating sa kanya.</p></div></div>
+  </div>
+  <div style="text-align:center; font-size:70px; margin:22px 0 4px">🎂</div>
+  <h2 style="text-align:center;font-family:'Playfair Display',serif;font-size:25px">Make a wish, Jade! ✨</h2>
+  <p style="text-align:center;font-size:13px;color:#888;margin:6px 0 10px">Pumikit ka, mag-wish ka, tapos pindutin mo sa baba.</p>
+  <button class="btn btn-pink" onclick="wish()">🕯️ Blow the Candle & Make a Wish</button>
+  <div id="wishMsg" style="display:none;text-align:center;background:#fff;padding:16px;border-radius:18px;margin-top:12px;font-weight:700;color:#ff4d9a">🌟 Jade, your wish is on its way to the stars! 🌟<br><span style="color:#666;font-weight:400;font-size:13px">Sana matupad 'to this year!</span></div>
+  <p class="footer">Made with care, just for you, Jade.<br>From Jeremie • Happy Birthday — Dec 10<br>Walang katapusan 'tong pagkinang, tulad ng wish ko sa'yo. ✨</p>
+</div>
+
+<!-- FIXED: Gumagana na na music, hindi na bensound -->
+<audio id="song" preload="none">
+  <source src="https://cdn.pixabay.com/audio/2022/03/10/audio_2c8c7f7e2a.mp3" type="audio/mpeg">
+</audio>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script>
+  const target = new Date(new Date().getFullYear(), 11, 10, 0,0,0);
+  function tick(){
+    let diff = Math.max(0, target - new Date());
+    document.getElementById('d').innerText = String(Math.floor(diff/86400000)).padStart(2,'0');
+    document.getElementById('h').innerText = String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+    document.getElementById('m').innerText = String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+    document.getElementById('s').innerText = String(Math.floor(diff%60000/1000)).padStart(2,'0');
+  }
+  setInterval(tick,1000); tick();
+  function burst(){ confetti({particleCount:200, spread:100, origin:{y:0.6}, colors:['#ff2e9a','#a78bfa','#ffd166','#ff9ec6','#ffffff']}); }
+  function fireworks(){
+    const end = Date.now()+1800;
+    (function frame(){
+      confetti({particleCount:6, angle:60, spread:60, origin:{x:0}, colors:['#ff2e9a','#ffd166','#a78bfa']});
+      confetti({particleCount:6, angle:120, spread:60, origin:{x:1}, colors:['#ff2e9a','#ffd166','#a78bfa']});
+      if(Date.now()<end) requestAnimationFrame(frame);
+    })();
+  }
+  function openLetter(){ document.getElementById('letter').classList.add('show'); burst(); }
+  function wish(){ document.getElementById('wishMsg').style.display='block'; fireworks(); }
+  function playMusic(){
+    let a=document.getElementById('song');
+    if(a.paused){ a.play().catch(()=>{ alert('Pindutin mo ulit para mag-play yung music 🎵'); }); burst(); } else { a.pause(); }
+  }
+  const canvas=document.getElementById('bg'); const ctx=canvas.getContext('2d');
+  let W,H,parts=[];
+  function resize(){ W=canvas.width=innerWidth; H=canvas.height=innerHeight; }
+  window.addEventListener('resize',resize); resize();
+  const emojis=['🌸','✨','💖','🎀','🌷','💗','⭐'];
+  for(let i=0;i<45;i++){
+    parts.push({x:Math.random()*W, y:Math.random()*H, s:12+Math.random()*18, v:0.4+Math.random()*1.1, r:Math.random()*Math.PI, vr:(Math.random()-.5)*0.02, e:emojis[i%emojis.length], o:0.6+Math.random()*0.4});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    parts.forEach(p=>{
+      p.y+=p.v; p.x+=Math.sin(p.y*0.01)*0.6; p.r+=p.vr;
+      if(p.y>H+30){ p.y=-30; p.x=Math.random()*W; }
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.globalAlpha=p.o; ctx.font=p.s+'px "Segoe UI Emoji", "Apple Color Emoji", serif'; ctx.fillText(p.e,0,0); ctx.restore();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+  setInterval(()=>{ confetti({particleCount:30, spread:70, origin:{y:0.2}, colors:['#ff2e9a','#ffd166','#a78bfa'], scalar:0.9, ticks:120}); }, 5000);
+  setTimeout(burst,800);
+</script>
+</body>
+</html>
